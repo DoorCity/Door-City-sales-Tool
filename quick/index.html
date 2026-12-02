@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Door City Quick Quote</title>
+<style>
+:root{--ink:#22262b;--mute:#6a727c;--line:#e3e0da;--bg:#f6f4ef;--card:#fff;--brand:#e8641b;--brand-d:#c24f0f;--ok:#1f7a4d;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
+header h1{font-size:18px;margin:0;font-weight:800;letter-spacing:.02em}
+header h1 b{color:var(--brand)}
+header .sp{flex:1}
+.staff{font-size:13px;color:#c9ced4;display:flex;align-items:center;gap:6px}
+.cartbtn{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px;cursor:pointer}
+.cartbtn:active{background:var(--brand-d)}
+main{max-width:1200px;margin:0 auto;padding:14px 16px 80px}
+.grp{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer;font-weight:600;white-space:nowrap}
+.tab small{font-weight:500;color:var(--mute);margin-left:4px}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.on small{color:#c9ced4}
+.rhead{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
+.rhead h2{margin:0;font-size:24px}
+.rhead span{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.door{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
+.door:hover,.door:focus-visible{border-color:var(--brand);outline:0}
+.pic{width:100%;max-width:120px;aspect-ratio:132/300;margin:0 auto;background-repeat:no-repeat;background-color:#fff;border-radius:6px}
+.pic svg{width:100%;height:100%;display:block}
+.alink{display:inline-flex;align-items:center;text-decoration:none}
+.pic.none{display:grid;place-items:center;border:1.5px dashed var(--line);color:var(--mute);font-size:12px}
+.door .nm{font-weight:700}
+.door .ref{font-size:12px;color:var(--mute)}
+.door .fr{color:var(--brand-d);font-weight:700}
+.door .nt{font-size:12px;color:var(--mute)}
+body:not(.codes) .ref{display:none}
+.ov{position:fixed;inset:0;background:rgba(20,22,25,.55);z-index:10;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+.ov.on{display:flex}
+.sheet{background:var(--card);border-radius:18px;max-width:760px;width:100%;padding:18px;margin:auto}
+.sheet h3{margin:0;font-size:22px}
+.cfg{display:grid;grid-template-columns:150px 1fr;gap:18px;margin-top:12px}
+@media(max-width:560px){.cfg{grid-template-columns:1fr}.cfg .pic{max-width:110px}}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.f select,.f input[type=text]{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--brand)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:#f1eee8;font-size:20px;cursor:pointer}
+.qty span{min-width:38px;text-align:center;font-weight:700}
+.adrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}
+.note{font-size:13px;color:#8a5a00;background:#fff5dd;border-radius:8px;padding:8px 10px;margin:8px 0}
+.tot{display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid var(--line);margin-top:10px;padding-top:12px;gap:10px;flex-wrap:wrap}
+.tot .p{font-size:28px;font-weight:800}
+.tot .p small{font-size:13px;font-weight:500;color:var(--mute)}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+.btn.g{background:#ece8e1;color:var(--ink)}
+.btn:disabled{opacity:.4}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.x{border:0;background:none;color:#b3261e;font-size:20px;cursor:pointer;min-width:40px;min-height:40px}
+.item td{background:#faf8f4;font-weight:700}
+textarea{width:100%;min-height:180px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.empty{color:var(--mute);padding:20px 0;text-align:center}
+.foot{font-size:12px;color:var(--mute);margin-top:22px}
+</style>
+</head>
+<body>
+<header>
+  <h1>DOOR<b>CITY</b> Quick Quote</h1>
+  <span class="sp"></span>
+  <label class="staff"><input type="checkbox" id="codes"> Staff codes</label>
+  <button class="cartbtn" id="cartbtn">Quote $0</button>
+</header>
+<main>
+  <div class="grp">Door City range</div>
+  <div class="tabs" id="tabs-dc"></div>
+  <div class="grp">Internal doors (Corinthian)</div>
+  <div class="tabs" id="tabs-in"></div>
+  <div class="grp">Bifolds and stackers</div>
+  <div class="tabs" id="tabs-sys"></div>
+  <div class="grp">DCCD range, solid timber</div>
+  <div class="tabs" id="tabs-cr"></div>
+  <div class="grp">DCCD range, solid engineered (35mm)</div>
+  <div class="tabs" id="tabs-en"></div>
+  <div class="rhead"><h2 id="rt"></h2><span id="rs"></span></div>
+  <div class="grid" id="grid"><div class="empty">Loading prices…</div></div>
+  <p class="foot">All prices include GST and are indicative. Quotes built here are drafts for staff review. <span id="built"></span></p>
+</main>
+<div class="ov" id="ov-cfg"><div class="sheet" id="cfg"></div></div>
+<div class="ov" id="ov-q"><div class="sheet" id="q"></div></div>
+<script>
+"use strict";
+var D=null, cur=null, cart=[], S=null;
+var $=function(id){return document.getElementById(id)};
+function money(n){return '$'+Math.round(n).toLocaleString('en-AU')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function leaves(n,slide){
+  var w=132,h=300,g=6,lw=(w-g*(n+1))/n,o='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+n+' panel door"><rect x="1" y="40" width="'+(w-2)+'" height="220" fill="#f3ede2" stroke="#8a6a4a" stroke-width="2"/>';
+  for(var i=0;i<n;i++){var x=g+i*(lw+g);o+='<rect x="'+x+'" y="48" width="'+lw+'" height="204" fill="#c98a55" /><rect x="'+(x+lw*0.16)+'" y="60" width="'+lw*0.68+'" height="180" fill="#dfeef5"/>'}
+  return o+'</svg>';
+}
+function pic(r,i,cls,m){
+  if(r.kind=='bif'||r.kind=='stk')return '<div class="pic '+(cls||'')+'">'+leaves(m.leaves)+'</div>';
+  if(i<0||!r.sp) return '<div class="pic none '+(cls||'')+'">No photo</div>';
+  var x=r.n>1?(i/(r.n-1))*100:0;
+  return '<div class="pic '+(cls||'')+'" style="'+(r.ar?'aspect-ratio:'+r.ar+';':'')+'background-image:url('+r.sp+');background-size:'+(r.n*100)+'% 100%;background-position:'+x+'% 0"></div>';
+}
+function store(){try{localStorage.setItem('dcqq-cart',JSON.stringify(cart))}catch(e){}}
+function load(){try{cart=JSON.parse(localStorage.getItem('dcqq-cart')||'[]')||[]}catch(e){cart=[]}}
+
+/* ---------- tabs and grid ---------- */
+var RNG=null;
+function allRanges(){
+  if(RNG)return RNG;
+  RNG=D.dc.map(function(r){r.kind='dc';return r})
+   .concat(D.int.map(function(r){r.kind='int';return r}))
+   .concat([{id:'sys-bif',kind:'bif',tab:'Bifold doors',m:D.bif},{id:'sys-stk',kind:'stk',tab:'Stacker doors',m:D.stk}])
+   .concat(D.cr.map(function(r){r.kind='cr';return r}));
+  return RNG;
+}
+function drawTabs(){
+  var h={dc:'',cr:'',en:'','in':'',sys:''};
+  allRanges().forEach(function(r){
+    var k=r.kind=='dc'?'dc':(r.kind=='int'?'in':(r.kind=='cr'?(r.eng?'en':'cr'):'sys'));
+    var lab=r.kind!='cr'?esc(r.tab):esc(r.id)+'<small class="ref">'+esc(r.ref)+'</small>';
+    h[k]+='<button class="tab'+(cur&&cur.id==r.id?' on':'')+'" data-r="'+r.id+'">'+lab+'</button>';
+  });
+  $('tabs-dc').innerHTML=h.dc;$('tabs-cr').innerHTML=h.cr;$('tabs-en').innerHTML=h.en;$('tabs-in').innerHTML=h['in'];$('tabs-sys').innerHTML=h.sys;
+}
+function defIdx(r,m){ // default size: 2040 high, 820 wide, thickest
+  var best=-1,score=-1;
+  r.sizes.forEach(function(s,i){
+    if(!m.o.some(function(o){return o.p[i]>0}))return;
+    var sc=(s[0]==2040?100:0)+(s[2]==820?50:0)+(s[2]>520?20:0)+(s[1]==40?5:0);
+    if(sc>score){score=sc;best=i}
+  });
+  return best;
+}
+function fromPrice(r,m){
+  if(r.kind=='dc')return m.p;
+  if(r.kind=='int')return Math.min.apply(null,m.s.map(function(x){return x[1]}));
+  if(r.kind=='bif'||r.kind=='stk')return Math.min.apply(null,m.w.map(function(x){return x[1]}));
+  var i=defIdx(r,m);if(i<0)return 0;
+  var ps=m.o.map(function(o){return o.p[i]}).filter(function(p){return p>0});
+  return Math.min.apply(null,ps);
+}
+function show(id){
+  cur=allRanges().filter(function(r){return r.id==id})[0];
+  drawTabs();
+  var K=cur.kind;
+  $('rt').textContent=K=='dc'?'Door City '+cur.tab:(K=='cr'?cur.id:cur.tab);
+  $('rs').textContent=K=='dc'?'Solid Meranti external doors, '+cur.size:(K=='cr'?(cur.eng?'Solid engineered doors':'Solid timber joinery doors')+', made to order':(K=='int'?'Corinthian. '+cur.desc:(K=='bif'?'External bifold door systems':'External sliding stacker door systems')));
+  $('grid').innerHTML=cur.m.map(function(m,k){
+    var nm=cur.kind=='cr'?cur.id+' '+m.id:m.n;
+    return '<div class="door" tabindex="0" role="button" data-m="'+k+'">'+pic(cur,m.i,'',m)+
+      '<div class="nm">'+esc(nm)+'</div>'+(cur.kind=='cr'?'<div class="ref">'+esc(m.ref)+'</div>':'')+
+      (m.note?'<div class="nt">'+esc(m.note)+'</div>':'')+(m.open?'<div class="nt">Opening '+esc(m.open)+'</div>':'')+
+      (m.d?'<div class="nt">'+m.d.length+' designs</div>':'')+
+      '<div class="fr">from '+money(fromPrice(cur,m))+'</div></div>';
+  }).join('');
+  try{localStorage.setItem('dcqq-tab',id)}catch(e){}
+}
+
+/* ---------- configure ---------- */
+var PK={none:'Door only (supply)',frame:'Door + prehung frame, hinged (DIY)',fit:'Door fitted into existing frame',pkg:'Full install package (frame, install, handles)',pivot:'Door + pivot prehung frame (DIY)',dblframe:'Double door prehung frame (DIY)',dblfit:'Double door prehung frame + installation'};
+function bandFor(w){ // Door City install rates applied to DCCD doors by width
+  var id=w>=1100?'dc-1200':(w>=1020?'dc-1020':'dc-820');
+  return D.dc.filter(function(b){return b.id==id})[0];
+}
+function openCfg(k){
+  var m=cur.m[k];
+  S={r:cur,m:m,k:k,qty:1,pk:'none',dbl:false,side:0,louvre:0,stain:false,pivotpkg:false,handle:false,sides:{},opt:0,design:0,w:'820',lever:false,secure:false,si:0,xs:{},wi:0,cus:false,scr:'none'};
+  if(cur.kind=='int'){m.s.forEach(function(x,i){if(/^2040/.test(x[0])&&/820/.test(x[0])&&!S.si)S.si=i})}
+  if(cur.kind=='bif'||cur.kind=='stk'){m.w.forEach(function(x,i){if(/820/.test(x[0])&&!S.wi)S.wi=i})}
+  if(cur.kind=='cr'){S.idx=defIdx(cur,m);S.opt=firstOpt()}
+  drawCfg();$('ov-cfg').classList.add('on');
+}
+function firstOpt(){var m=S.m;for(var i=0;i<m.o.length;i++)if(m.o[i].p[S.idx]>0&&m.o[i].l!='Unglazed')return i;for(i=0;i<m.o.length;i++)if(m.o[i].p[S.idx]>0)return i;return 0}
+function validIdx(f){var m=S.m;return S.r.sizes.map(function(s,i){return i}).filter(function(i){return m.o.some(function(o){return o.p[i]>0})&&f(S.r.sizes[i])})}
+function uniq(a){return a.filter(function(v,i){return a.indexOf(v)==i})}
+function pickSize(h,t,w){
+  var c=validIdx(function(s){return s[0]==h});
+  var c2=c.filter(function(i){return S.r.sizes[i][1]==t});if(!c2.length)c2=c.filter(function(i){return S.r.sizes[i][1]==S.r.sizes[c[0]][1]});
+  var c3=c2.filter(function(i){return S.r.sizes[i][2]==w});
+  S.idx=c3.length?c3[0]:c2[0];
+  if(!(S.m.o[S.opt].p[S.idx]>0))S.opt=firstOpt();
+}
+function calc(){ // returns {lines:[{d,q,u}], total}
+  var L=[],r=S.r,m=S.m,doors=S.dbl?2:1,band,ext=true,t=0;
+  if(r.kind=='int'){
+    var z=m.s[S.si];
+    L.push({d:'Corinthian '+m.n+(r.cat=='bifset'?' internal bifold ':(r.cat=='barn'?' barn door ':' internal door '))+z[0],q:1,u:z[1]});
+    m.x.forEach(function(x,i){if(S.xs[i])L.push({d:x[0],q:1,u:x[1]})});
+    L.forEach(function(l){t+=l.q*l.u});return {lines:L,total:t*S.qty,one:t,band:null};
+  }
+  if(r.kind=='bif'){
+    var b=m.w[S.wi],pr=S.cus&&b[2]?b[2]:b[1];
+    L.push({d:m.n+' bifold, '+b[0]+' door leaves, frame width '+b[3]+', '+(S.cus&&b[2]?'custom height':'standard height')+'. '+m.desc,q:1,u:pr});
+    return {lines:L,total:pr*S.qty,one:pr,band:null};
+  }
+  if(r.kind=='stk'){
+    var k=m.w[S.wi],sp=S.scr=='fly'&&k[2]?k[2]:(S.scr=='sec'&&k[3]?k[3]:k[1]);
+    L.push({d:m.n+' stacker, '+k[0]+(S.scr=='fly'&&k[2]?', with fly screens':(S.scr=='sec'&&k[3]?', with security screens':''))+'. '+m.desc,q:1,u:sp});
+    return {lines:L,total:sp*S.qty,one:sp,band:null};
+  }
+  if(r.kind=='dc'){
+    band=r;var wa=r.wadd?r.wadd[S.w]:0;
+    var size=m.size||(r.wadd?'2040 x '+S.w+' x 40':r.size);
+    L.push({d:m.n+' external door '+size.replace(/ /g,'')+', solid Meranti'+(m.note?' ('+m.note.toLowerCase()+')':'')+', clear, translucent or tinted glass',q:doors,u:m.p+wa});
+    if(m.note)L[0].d=m.n+' external door '+size.replace(/ /g,'')+' ('+m.note.toLowerCase()+')';
+  }else{
+    var s=r.sizes[S.idx],o=m.o[S.opt];band=bandFor(s[2]);
+    var nm=r.id+' '+m.id+(m.d?' design '+(S.design+1):'');
+    L.push({d:nm+(s[2]<=520?' sidelight ':' door ')+s[0]+'x'+s[2]+'x'+s[1]+', '+o.l.toLowerCase(),q:doors,u:o.p[S.idx],ref:(m.d?m.d[S.design].n:m.ref)+(s[2]<=520&&m.sl?' / S/L '+m.sl:'')+' | '+o.l});
+    (m.a||[]).forEach(function(a,ai){var n=S.sides[ai]||0;if(n&&a.p[S.idx]>0)L.push({d:a.l+', '+(n==1?'one side':'both sides'),q:doors*n,u:a.p[S.idx]})});
+  }
+  var pk=band.pk,ad=band.add,ov=m.ov||{};
+  if(S.pk=='frame')L.push({d:'Prehung frame, hinged (DIY)',q:1,u:pk.frame});
+  if(S.pk=='fit')L.push({d:'Fit door into existing frame (includes hinges and deadlock)',q:1,u:pk.fit});
+  if(S.pk=='pkg'){L.push({d:'Full install package (frame, installation and handles)',q:1,u:pk.pkg});if(S.pivotpkg&&ad.pivotpkg)L.push({d:'Pivot frame on install package',q:1,u:ad.pivotpkg})}
+  if(S.pk=='pivot')L.push({d:'Pivot prehung frame (DIY)',q:1,u:pk.pivot});
+  if(S.pk=='dblframe'||S.pk=='dblfit')L.push({d:'Double door prehung frame (DIY)',q:1,u:ad.dblframe});
+  if(S.pk=='dblfit')L.push({d:'Installation of double door',q:1,u:ov.dblinst||ad.dblinst});
+  if(S.side&&ad.side)L.push({d:'Side panel glass / transom',q:S.side,u:ad.side});
+  if(S.louvre&&ad.louvre)L.push({d:'Louvres to side panel',q:S.louvre,u:ad.louvre});
+  if(S.stain&&ad.stain)L.push({d:'Dark maple staining',q:doors,u:ad.stain});
+  if(S.secure&&scrPrice())L.push({d:'Commandex SecureView security screen'+(S.dbl?', double doors':''),q:1,u:scrPrice()});
+  if(S.handle)L.push({d:'Pull handle, roller and deadbolt allowance',q:1,u:400});
+  if(S.lever)L.push({d:'Lever lock allowance',q:1,u:100});
+  L.forEach(function(l){t+=l.q*l.u});
+  return {lines:L,total:t*S.qty,one:t,band:band};
+}
+function sel(id,opts,val){return '<select id="'+id+'">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])==String(val)?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>'}
+function stepper(key,v){return '<span class="qty"><button data-st="'+key+'" data-d="-1" aria-label="less">−</button><span>'+v+'</span><button data-st="'+key+'" data-d="1" aria-label="more">+</button></span>'}
+function drawCfg(){
+  var r=S.r,m=S.m,h='',isS=false,tall=false;
+  var nm=r.kind=='cr'?r.id+' '+m.id:m.n;
+  h+='<div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3>'+esc(nm)+'</h3>'+(r.kind=='cr'?'<div class="ref" style="color:var(--mute);font-size:13px">Order as: '+esc(m.d?m.d[S.design].n:m.ref)+' ('+esc(r.ref)+')'+(m.sl?', sidelight '+esc(m.sl):'')+'</div>':'')+'</div><button class="btn g" data-close="1">Close</button></div>';
+  h+='<div class="cfg"><div>'+pic(r,m.d?m.d[S.design].i:m.i,'',m)+'</div><div>';
+  var simple=(r.kind=='int'||r.kind=='bif'||r.kind=='stk');
+  if(r.kind=='int'){
+    h+='<div class="f"><label>Size</label>'+sel('s-si',m.s.map(function(x,i){return [i,x[0]+'  '+money(x[1])]}),S.si)+'</div>';
+    m.x.forEach(function(x,i){h+='<label class="chk"><input type="checkbox" id="s-x'+i+'"'+(S.xs[i]?' checked':'')+'> '+esc(x[0])+' (+'+money(x[1])+')</label>'});
+    h+='<div class="note">'+(r.cat=='int'?'Fitting is added in the quote: 1 door $400, 2 doors $650, 3 doors $850, then $200 a door.':(r.cat=='barn'?'Barn door fitting ($550 each) is added in the quote.':'Tick fitting above if we are installing the set.'))+' Corinthian doors come primed or unfinished; handles are extra.</div>';
+  }else if(r.kind=='bif'){
+    var bw=m.w[S.wi];
+    h+='<p style="margin:0 0 10px;color:var(--mute)">'+esc(m.desc)+' Opening '+esc(m.open)+'.</p>';
+    h+='<div class="f"><label>Door leaf width and frame width</label>'+sel('s-wi',m.w.map(function(x,i){return [i,x[0]+' leaves, frame '+x[3]+'  '+money(x[1])]}),S.wi)+'</div>';
+    h+='<div class="f"><label>Height</label>'+sel('s-cus',[[0,'Standard height  '+money(bw[1])]].concat(bw[2]?[[1,'Custom height  '+money(bw[2])]]:[]),S.cus&&bw[2]?1:0)+'</div>';
+    if(!bw[2])h+='<div class="note">Custom height is not priced for this leaf width. Formal quote required.</div>';
+  }else if(r.kind=='stk'){
+    var kw=m.w[S.wi];
+    h+='<p style="margin:0 0 10px;color:var(--mute)">'+esc(m.desc)+' Opening '+esc(m.open)+'.</p>';
+    h+='<div class="f"><label>Door width and frame width</label>'+sel('s-wi',m.w.map(function(x,i){return [i,x[0]+'  '+money(x[1])]}),S.wi)+'</div>';
+    h+='<div class="f"><label>Screens</label>'+sel('s-scr',[['none','No screens  '+money(kw[1])]].concat(kw[2]?[['fly','Fly screens  '+money(kw[2])]]:[]).concat(kw[3]?[['sec','Security screens  '+money(kw[3])]]:[]),S.scr)+'</div>';
+  }else if(r.kind=='dc'){
+    if(r.wadd&&!m.size)h+='<div class="f"><label>Door width</label>'+sel('s-w',Object.keys(r.wadd).map(function(w){return [w,w+' mm'+(r.wadd[w]?' (+'+money(r.wadd[w])+')':'')]}),S.w)+'</div>';
+    else h+='<div class="f"><label>Size</label><div>'+esc(m.size||r.size)+'</div></div>';
+  }else{
+    var s=r.sizes[S.idx];isS=s[2]<=520;tall=s[0]>2100;
+    var hs=uniq(validIdx(function(){return true}).map(function(i){return r.sizes[i][0]}));
+    var ts=uniq(validIdx(function(x){return x[0]==s[0]}).map(function(i){return r.sizes[i][1]}));
+    var ws=uniq(validIdx(function(x){return x[0]==s[0]&&x[1]==s[1]}).map(function(i){return r.sizes[i][2]}));
+    if(m.d)h+='<div class="f"><label>Design</label>'+sel('s-d',m.d.map(function(d,i){return [i,'Design '+(i+1)]}),S.design)+'</div>';
+    h+='<div class="row3"><div class="f"><label>Height</label>'+sel('s-h',hs.map(function(v){return [v,v]}),s[0])+'</div><div class="f"><label>Width</label>'+sel('s-wd',ws.map(function(v){return [v,v+(v<=520?' sidelight':'')]}),s[2])+'</div><div class="f"><label>Thickness</label>'+sel('s-t',ts.map(function(v){return [v,v]}),s[1])+'</div></div>';
+    var os=[];m.o.forEach(function(o,i){if(o.p[S.idx]>0)os.push([i,o.l+'  '+money(o.p[S.idx])])});
+    h+='<div class="f"><label>'+(m.o.length>1?'Glass / finish option':'Door')+'</label>'+sel('s-o',os,S.opt)+'</div>';
+    (m.a||[]).forEach(function(a,ai){if(a.p[S.idx]>0)h+='<div class="f"><label>'+esc(a.l)+' (+'+money(a.p[S.idx])+' per side)</label>'+sel('s-a'+ai,[[0,'None'],[1,'One side'],[2,'Both sides']],S.sides[ai]||0)+'</div>'});
+  }
+  var c=calc(),b=c.band,pks=[['none',PK.none]];
+  if(!isS&&!simple){
+    if(S.dbl){pks.push(['dblframe',PK.dblframe+'  +'+money(b.add.dblframe)],['dblfit',PK.dblfit+'  +'+money(b.add.dblframe+((m.ov||{}).dblinst||b.add.dblinst))])}
+    else{pks.push(['frame',PK.frame+'  +'+money(b.pk.frame)],['fit',PK.fit+'  +'+money(b.pk.fit)],['pkg',PK.pkg+'  +'+money(b.pk.pkg)]);if(b.pk.pivot)pks.push(['pivot',PK.pivot+'  +'+money(b.pk.pivot)])}
+    if(b.add.dblframe)h+='<label class="chk"><input type="checkbox" id="s-dbl"'+(S.dbl?' checked':'')+'> Double door (pair)</label>';
+    h+='<div class="f"><label>Package (one only)</label>'+sel('s-pk',pks,S.pk)+'</div>';
+    if(r.kind=='cr')h+='<div class="note">Frame and install rates here are the standard Door City price book rates for a '+esc(b.tab.replace(' wide',''))+' door.'+(tall?' This door is over 2100 high: confirm the install price with Coert.':'')+'</div>';
+    if(S.pk=='pkg'&&b.add.pivotpkg)h+='<label class="chk"><input type="checkbox" id="s-pp"'+(S.pivotpkg?' checked':'')+'> Pivot frame on package (+'+money(b.add.pivotpkg)+')</label>';
+    if(b.add.side)h+='<div class="adrow"><span>Side panel glass / transom ('+money(b.add.side)+' each)</span>'+stepper('side',S.side)+'</div>';
+    if(b.add.louvre)h+='<div class="adrow"><span>Louvres to side panel ('+money(b.add.louvre)+' each)</span>'+stepper('louvre',S.louvre)+'</div>';
+    if(b.add.stain)h+='<label class="chk"><input type="checkbox" id="s-st"'+(S.stain?' checked':'')+'> Dark maple staining (+'+money(b.add.stain)+' per door)</label>';
+    if(scrPrice())h+='<label class="chk"><input type="checkbox" id="s-sec"'+(S.secure?' checked':'')+'> Commandex SecureView security screen'+(S.dbl?', double doors':'')+' (+'+money(scrPrice())+')</label>';
+    else h+='<div class="note">Commandex SecureView screen is not priced for this width. Ask Coert.</div>';
+    if(S.pk!='pkg')h+='<label class="chk"><input type="checkbox" id="s-hd"'+(S.handle?' checked':'')+'> Pull handle, roller and deadbolt allowance (+$400)</label>';
+    if(S.pk!='pkg')h+='<label class="chk"><input type="checkbox" id="s-lv"'+(S.lever?' checked':'')+'> Lever lock allowance (+$100)</label>';
+  }
+  h+='<div class="adrow"><span>Quantity</span>'+stepper('qty',S.qty)+'</div>';
+  h+='</div></div><div class="tot"><div class="p">'+money(c.total)+' <small>inc GST</small></div><button class="btn" id="add">Add to quote</button></div>';
+  $('cfg').innerHTML=h;
+}
+function scrPrice(){ // Commandex SecureView security screen
+  var r=S.r,w=r.kind=='dc'?(r.id=='dc-1200'?1200:(r.id=='dc-1020'?1020:920)):(r.kind=='cr'?r.sizes[S.idx][2]:0);
+  if(r.kind=='cr'&&w<=520)return 0;
+  if(S.dbl)return w<=920?1899:0;
+  return w==1200?1499:(w>0&&w<=920?1299:0);
+}
+function fixPk(){
+  if(S.r.kind!='dc'&&S.r.kind!='cr'){if(S.r.kind=='stk'){var k=S.r.m[S.k].w[S.wi];if((S.scr=='fly'&&!k[2])||(S.scr=='sec'&&!k[3]))S.scr='none'}return}
+  var ok=S.dbl?['none','dblframe','dblfit']:['none','frame','fit','pkg','pivot'];
+  if(ok.indexOf(S.pk)<0)S.pk='none';
+  if(S.r.kind=='cr'&&S.r.sizes[S.idx][2]<=520){S.pk='none';S.dbl=false;S.side=S.louvre=0;S.stain=S.handle=S.lever=false}
+  var b=calc().band;if(S.pk=='pivot'&&!b.pk.pivot)S.pk='none';if(S.dbl&&!b.add.dblframe){S.dbl=false;S.pk='none'}
+  if(S.pk=='pkg')S.handle=S.lever=false;
+  if(!scrPrice())S.secure=false;
+}
+$('cfg').addEventListener('change',function(e){
+  var t=e.target,id=t.id,s=S.r.kind=='cr'?S.r.sizes[S.idx]:null;
+  if(id=='s-w')S.w=t.value;
+  else if(id=='s-h')pickSize(+t.value,s[1],s[2]);
+  else if(id=='s-t')pickSize(s[0],+t.value,s[2]);
+  else if(id=='s-wd')pickSize(s[0],s[1],+t.value);
+  else if(id=='s-o')S.opt=+t.value;
+  else if(id=='s-d')S.design=+t.value;
+  else if(id=='s-pk')S.pk=t.value;
+  else if(id=='s-dbl'){S.dbl=t.checked;S.pk='none'}
+  else if(id=='s-pp')S.pivotpkg=t.checked;
+  else if(id=='s-st')S.stain=t.checked;
+  else if(id=='s-hd')S.handle=t.checked;
+  else if(id=='s-lv')S.lever=t.checked;
+  else if(id=='s-sec')S.secure=t.checked;
+  else if(id=='s-si')S.si=+t.value;
+  else if(id=='s-wi')S.wi=+t.value;
+  else if(id=='s-cus')S.cus=t.value=='1';
+  else if(id=='s-scr')S.scr=t.value;
+  else if(id.indexOf('s-x')==0)S.xs[+id.slice(3)]=t.checked;
+  else if(id.indexOf('s-a')==0)S.sides[+id.slice(3)]=+t.value;
+  fixPk();drawCfg();
+});
+$('cfg').addEventListener('click',function(e){
+  var t=e.target;
+  if(t.dataset.close){$('ov-cfg').classList.remove('on');return}
+  if(t.dataset.st){var k=t.dataset.st,v=S[k]+(+t.dataset.d),mx=k=='qty'?20:(k=='side'?4:2),mn=k=='qty'?1:0;S[k]=Math.max(mn,Math.min(mx,v));drawCfg();return}
+  if(t.id=='add'){var c=calc();var K=S.r.kind;cart.push({title:(K=='dc'?'Door City '+S.m.n:(K=='cr'?S.r.id+' '+S.m.id:(K=='int'?'Corinthian '+S.m.n:S.m.n))),qty:S.qty,lines:c.lines,ext:(K=='dc'||K=='cr'),cat:(K=='int'?S.r.cat:K)});store();drawCart();$('ov-cfg').classList.remove('on')}
+});
+
+/* ---------- quote ---------- */
+var Q={name:'',phone:'',email:'',addr:'',deliv:false,fitInt:false,fitBarn:false};
+var PUSH_URL='https://vigilant-fascination-production-a42a.up.railway.app/quotes',PUSH_KEY='Qq-651065106510';
+function pushPayload(){
+  var parts=Q.name.trim().split(/\s+/),items=[];
+  quoteRows().forEach(function(r){
+    items.push({name:(r.d+(r.q>1?' x'+r.q+' @ '+money(r.u):'')+(r.ref?' [order: '+r.ref+']':'')).slice(0,255),quantity:1,unitSell:r.q*r.u,
+      itemType:/install|fitting|fit door|staining/i.test(r.d)?'LABOUR':'MATERIAL',taxCode:'GST'});
+  });
+  var inst=items.some(function(i){return i.itemType=='LABOUR'&&!/staining/i.test(i.name)});
+  var qn=(cart[0].title+(cart.length>1?' +'+(cart.length-1)+'more':'')+' '+Date.now().toString(36)).slice(0,50);
+  return {client:{name:Q.name.trim(),givenNames:parts[0],surname:parts.length>1?parts.slice(1).join(' '):parts[0],phone:Q.phone.trim()||null,mobile:null,email:Q.email.trim()||null,address:Q.addr.trim()?{addressLine:Q.addr.trim()}:null},
+    quote:{quoteName:qn,description:quoteText(true).slice(0,2000),jobType:inst?'installation':'supplyOnly'},lineItems:items};
+}
+function pushAroflo(btn){
+  var out=$('q-out');
+  if(!Q.name.trim()){out.innerHTML='<p style="color:#b3261e;font-weight:700">Enter the customer name first.</p>';return}
+  btn.disabled=true;btn.textContent='Pushing to AroFlo…';
+  fetch(PUSH_URL,{method:'POST',headers:{'Authorization':'Bearer '+PUSH_KEY,'Content-Type':'application/json'},body:JSON.stringify(pushPayload())})
+   .then(function(res){return res.json().then(function(d){if(!res.ok)throw new Error(d.error||('Request failed: '+res.status));return d})})
+   .then(function(d){var j=d.quote&&d.quote.jobNumber;out.innerHTML='<p style="color:var(--ok);font-weight:700">Draft quote created in AroFlo'+(j?', job '+esc(j):'')+'. Check it in AroFlo before sending.</p>'})
+   .catch(function(e){out.innerHTML='<p style="color:#b3261e;font-weight:700">Could not push to AroFlo ('+esc(e.message)+').</p><p>The push only works from the showroom link. Here you can copy the quote text and open a new AroFlo quote instead.</p>'})
+   .then(function(){btn.disabled=false;btn.textContent='Push to AroFlo'});
+}
+var AROFLO='https://office.aroflo.com/ims/Site/Service/workrequest/index.cfm?new=1&quote=1';
+function count(cat){var n=0;cart.forEach(function(it){if(it.cat==cat)n+=it.qty});return n}
+function fitIntPrice(n){return n<=0?0:(n==1?400:(n==2?650:(n==3?850:850+(n-3)*200)))}
+function hasExt(){return cart.some(function(it){return it.ext})}
+function extras(){
+  var e=[],ni=count('int'),nb=count('barn');
+  if(hasExt())e.push({d:'Door can be painted or stained',q:1,u:0});
+  if(Q.fitInt&&ni)e.push({d:'Fitting of '+ni+' internal door'+(ni>1?'s':''),q:1,u:fitIntPrice(ni)});
+  if(Q.fitBarn&&nb)e.push({d:'Fitting of barn door',q:nb,u:550});
+  if(Q.deliv)e.push({d:'Delivery',q:1,u:150});
+  return e;
+}
+function cartTotal(){var t=0;cart.forEach(function(it){it.lines.forEach(function(l){t+=l.q*l.u*it.qty})});extras().forEach(function(l){t+=l.q*l.u});return t}
+function drawCart(){$('cartbtn').textContent='Quote '+money(cartTotal())+(cart.length?' ('+cart.length+')':'')}
+function quoteRows(){
+  var rows=[];
+  cart.forEach(function(it){it.lines.forEach(function(l){rows.push({d:l.d,q:l.q*it.qty,u:l.u,ref:l.ref})})});
+  return rows.concat(extras());
+}
+function quoteText(staff){
+  var t='DOOR CITY DRAFT QUOTE'+(Q.name?' for '+Q.name:'')+'\n'+[Q.phone,Q.email,Q.addr].filter(function(x){return x}).join(' | ')+'\n\n';
+  quoteRows().forEach(function(r){t+=r.q+' x '+r.d+(staff&&r.ref?'  [order: '+r.ref+']':'')+'  @ '+money(r.u)+' = '+money(r.q*r.u)+'\n'});
+  t+='\nTotal including GST: '+money(cartTotal())+'\n';
+  t+='Payment terms: 50% deposit on acceptance, remaining 50% when installed.\nPrices are indicative and subject to a formal quote.';
+  return t;
+}
+function drawQ(){
+  var h='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3>Draft quote</h3><button class="btn g" data-close="1">Close</button></div>';
+  if(!cart.length)h+='<div class="empty">No doors yet. Tap a door to add it.</div>';
+  else{
+    h+='<div class="row3" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">'+[['name','Customer name'],['phone','Phone'],['email','Email'],['addr','Job address']].map(function(f){return '<div class="f"><label>'+f[1]+'</label><input type="text" id="q-'+f[0]+'" value="'+esc(Q[f[0]])+'"></div>'}).join('')+'</div>';
+    h+='<div style="overflow-x:auto"><table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit</th><th class="n">Total</th><th></th></tr></thead><tbody>';
+    cart.forEach(function(it,i){
+      h+='<tr class="item"><td colspan="4">'+esc(it.title)+(it.qty>1?' × '+it.qty:'')+'</td><td><button class="x" data-rm="'+i+'" aria-label="Remove">×</button></td></tr>';
+      it.lines.forEach(function(l){h+='<tr><td>'+esc(l.d)+(l.ref?'<div class="ref" style="font-size:12px;color:var(--mute)">Order: '+esc(l.ref)+'</div>':'')+'</td><td class="n">'+l.q*it.qty+'</td><td class="n">'+money(l.u)+'</td><td class="n">'+money(l.q*l.u*it.qty)+'</td><td></td></tr>'});
+    });
+    extras().forEach(function(l){h+='<tr><td>'+esc(l.d)+'</td><td class="n">'+l.q+'</td><td class="n">'+money(l.u)+'</td><td class="n">'+money(l.q*l.u)+'</td><td></td></tr>'});
+    h+='</tbody></table></div>';
+    var ni=count('int'),nb=count('barn');
+    if(ni)h+='<label class="chk"><input type="checkbox" id="q-fi"'+(Q.fitInt?' checked':'')+'> Fit '+ni+' internal door'+(ni>1?'s':'')+' ('+money(fitIntPrice(ni))+')</label>';
+    if(nb)h+='<label class="chk"><input type="checkbox" id="q-fb"'+(Q.fitBarn?' checked':'')+'> Fit '+nb+' barn door'+(nb>1?'s':'')+' ('+money(nb*550)+')</label>';
+    h+='<label class="chk"><input type="checkbox" id="q-del"'+(Q.deliv?' checked':'')+'> Add delivery, single supply-only door ($150)</label>';
+    h+='<div class="tot"><div class="p">'+money(cartTotal())+' <small>inc GST</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="q-clear">Clear all</button><button class="btn g" id="q-copy">Copy quote text</button><button class="btn" id="q-push">Push to AroFlo</button><a class="btn g alink" href="'+AROFLO+'" target="_blank" rel="noopener">Open AroFlo</a></div></div>';
+    h+='<p style="font-size:13px;color:var(--mute)">50% deposit on acceptance, remaining 50% when installed. This is a draft for staff to enter into AroFlo.</p>';
+    h+='<div id="q-out"></div>';
+  }
+  $('q').innerHTML=h;
+}
+$('cartbtn').addEventListener('click',function(){drawQ();$('ov-q').classList.add('on')});
+$('q').addEventListener('input',function(e){var k=e.target.id.slice(2);if(['name','phone','email','addr'].indexOf(k)>=0)Q[k]=e.target.value});
+$('q').addEventListener('change',function(e){var m={'q-del':'deliv','q-fi':'fitInt','q-fb':'fitBarn'}[e.target.id];if(m){Q[m]=e.target.checked;drawQ();drawCart()}});
+$('q').addEventListener('click',function(e){
+  var t=e.target;
+  if(t.dataset.close){$('ov-q').classList.remove('on');return}
+  if(t.dataset.rm){cart.splice(+t.dataset.rm,1);store();drawQ();drawCart();return}
+  if(t.id=='q-clear'){if(t.dataset.sure){cart=[];Q.deliv=Q.fitInt=Q.fitBarn=false;store();drawQ();drawCart()}else{t.dataset.sure=1;t.textContent='Tap again to clear'}return}
+  if(t.id=='q-push'){pushAroflo(t);return}
+  if(t.id=='q-copy'){
+    var txt=quoteText(document.body.classList.contains('codes'));
+    var done=function(ok){$('q-out').innerHTML=(ok?'<p style="color:var(--ok);font-weight:700">Copied. Tap Open AroFlo, then paste the lines in.</p>':'<p>Select and copy the text below:</p>')+'<textarea readonly>'+esc(txt)+'</textarea>'};
+    try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(err){done(false)}
+  }
+});
+['ov-cfg','ov-q'].forEach(function(id){$(id).addEventListener('click',function(e){if(e.target.id==id)$(id).classList.remove('on')})});
+document.addEventListener('keydown',function(e){if(e.key=='Escape'){$('ov-cfg').classList.remove('on');$('ov-q').classList.remove('on')}});
+document.querySelector('main').addEventListener('click',function(e){
+  var t=e.target.closest('[data-r]');if(t){show(t.dataset.r);return}
+  var d=e.target.closest('[data-m]');if(d)openCfg(+d.dataset.m);
+});
+$('grid').addEventListener('keydown',function(e){if(e.key=='Enter'){var d=e.target.closest('[data-m]');if(d)openCfg(+d.dataset.m)}});
+$('codes').addEventListener('change',function(e){document.body.classList.toggle('codes',e.target.checked);try{localStorage.setItem('dcqq-codes',e.target.checked?'1':'')}catch(x){}});
+
+fetch('data.json').then(function(r){return r.json()}).then(function(d){
+  D=d;load();drawCart();
+  $('built').textContent='Prices loaded '+d.cfg.built+'.';
+  var tab='dc-820',codes='';
+  try{tab=localStorage.getItem('dcqq-tab')||tab;codes=localStorage.getItem('dcqq-codes')||''}catch(e){}
+  if(codes){$('codes').checked=true;document.body.classList.add('codes')}
+  if(!allRanges().some(function(r){return r.id==tab}))tab='dc-820';
+  show(tab);
+}).catch(function(){$('grid').innerHTML='<div class="empty">Could not load prices. Reload the page.</div>'});
+</script>
+</body>
+</html>
